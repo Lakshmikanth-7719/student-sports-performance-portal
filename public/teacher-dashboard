@@ -1,0 +1,80 @@
+const notice = document.querySelector('#notice');
+const recordsElement = document.querySelector('#records');
+const selectedElement = document.querySelector('#selected-players');
+let records = [];
+
+function escapeHtml(value = '') {
+  return String(value).replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
+}
+function showNotice(message, kind = 'error') {
+  notice.textContent = message;
+  notice.className = `notice ${kind}`;
+  window.setTimeout(() => { notice.className = 'notice hidden'; }, 4500);
+}
+function links(record) {
+  const items = [];
+  if (record.certificate_path) items.push(`<a href="/uploads/${encodeURIComponent(record.certificate_path)}" target="_blank" rel="noopener">Certificate</a>`);
+  if (record.photo_path) items.push(`<a href="/uploads/${encodeURIComponent(record.photo_path)}" target="_blank" rel="noopener">Photo</a>`);
+  return items.join(' ') || '—';
+}
+async function requireTeacher() {
+  const response = await fetch('/api/user');
+  if (!response.ok) return window.location.replace('/');
+  const user = await response.json();
+  if (user.type !== 'teacher') return window.location.replace('student-dashboard');
+  document.querySelector('#user-name').textContent = user.name;
+}
+function renderRecords() {
+  const search = document.querySelector('#search').value.trim().toLowerCase();
+  const sport = document.querySelector('#sport-filter').value.toLowerCase();
+  const visible = records.filter((record) => {
+    const haystack = `${record.student_name} ${record.usn} ${record.sport_name}`.toLowerCase();
+    return (!search || haystack.includes(search)) && (!sport || record.sport_name.toLowerCase() === sport);
+  });
+  document.querySelector('#empty-records').classList.toggle('hidden', visible.length !== 0);
+  recordsElement.innerHTML = visible.map((record) => `<tr>
+    <td>${escapeHtml(record.student_name)}</td><td>${escapeHtml(record.usn)}</td><td>${escapeHtml(record.sport_name)}</td>
+    <td>${record.years_experience} years</td><td>${escapeHtml(record.achievements || '—')}</td><td>${links(record)}</td>
+    <td><button data-id="${record.id}" class="select-player">Select</button></td></tr>`).join('');
+}
+async function loadRecords() {
+  try {
+    const response = await fetch('/api/teacher/records');
+    if (!response.ok) throw new Error('Could not load student records.');
+    records = await response.json();
+    const filter = document.querySelector('#sport-filter');
+    const chosen = filter.value;
+    filter.innerHTML = '<option value="">All sports</option>' + [...new Set(records.map((record) => record.sport_name))].sort().map((sport) => `<option value="${escapeHtml(sport)}">${escapeHtml(sport)}</option>`).join('');
+    filter.value = chosen;
+    renderRecords();
+  } catch (error) { showNotice(error.message); }
+}
+async function loadSelected() {
+  try {
+    const response = await fetch('/api/teacher/selected-players');
+    if (!response.ok) throw new Error('Could not load selected players.');
+    const players = await response.json();
+    document.querySelector('#empty-selected').classList.toggle('hidden', players.length !== 0);
+    selectedElement.innerHTML = players.map((player) => `<tr><td>${escapeHtml(player.student_name)}</td><td>${escapeHtml(player.usn)}</td><td>${escapeHtml(player.sport_name)}</td><td>${escapeHtml(player.event_name)}</td><td>${new Date(player.created_at.replace(' ', 'T') + 'Z').toLocaleDateString()}</td></tr>`).join('');
+  } catch (error) { showNotice(error.message); }
+}
+document.querySelector('#search').addEventListener('input', renderRecords);
+document.querySelector('#sport-filter').addEventListener('change', renderRecords);
+document.querySelector('#refresh-selected').addEventListener('click', loadSelected);
+recordsElement.addEventListener('click', async (event) => {
+  const button = event.target.closest('.select-player');
+  if (!button) return;
+  const record = records.find((item) => item.id === Number(button.dataset.id));
+  const eventName = prompt(`Select ${record.student_name} for which event?`);
+  if (!eventName?.trim()) return;
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/teacher/select-player', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ student_id: record.student_id, sport_name: record.sport_name, event_name: eventName.trim() }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not select player.');
+    showNotice(data.message, 'success');
+    await loadSelected();
+  } catch (error) { showNotice(error.message); } finally { button.disabled = false; }
+});
+document.querySelector('#logout').addEventListener('click', async () => { await fetch('/api/logout', { method: 'POST' }); window.location.assign('/'); });
+(async () => { await requireTeacher(); await loadRecords(); await loadSelected(); })();

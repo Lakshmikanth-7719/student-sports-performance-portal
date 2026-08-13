@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher Dashboard | Sports Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="teacher-dashboard">Sports Portal</a>
+
+    <div class="topbar-actions">
+      <span id="user-name"></span>
+      <button id="logout" class="secondary">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">Teacher Dashboard</p>
+        <h1>Student Sports Records</h1>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h2>All Records</h2>
+
+        <div class="filter-row">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search name, USN, or sport"
+          >
+
+          <select id="sport-filter">
+            <option value="">All Sports</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>USN</th>
+              <th>Sport</th>
+              <th>Experience</th>
+              <th>Achievements</th>
+              <th>Files</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-records" class="empty hidden">
+        No matching sports records.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h2>Selected Players</h2>
+        <button id="refresh-selected" class="secondary">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>USN</th>
+              <th>Sport</th>
+              <th>Event</th>
+              <th>Selected Date</th>
+            </tr>
+          </thead>
+
+          <tbody id="selected-players"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-selected" class="empty hidden">
+        No players have been selected yet.
+      </p>
+    </section>
+  </main>
+
+  <script src="teacher-dashboard.js"></script>
+</body>
+</html>

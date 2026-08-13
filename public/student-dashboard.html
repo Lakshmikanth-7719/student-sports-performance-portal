@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | Sports Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="student-dashboard">Sports Portal</a>
+
+    <div class="topbar-actions">
+      <span id="user-name"></span>
+      <button id="logout" class="secondary">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">Student Dashboard</p>
+        <h1>My Sports Records</h1>
+      </div>
+
+      <button id="show-add">Add Record</button>
+    </section>
+
+    <section id="record-form-section" class="card hidden">
+      <div class="section-heading">
+        <h2 id="record-form-title">Add Sports Record</h2>
+        <button id="cancel-edit" class="text-button" type="button">
+          Cancel
+        </button>
+      </div>
+
+      <form id="record-form" class="form-grid" enctype="multipart/form-data">
+        <input id="record-id" type="hidden">
+
+        <label>
+          Sport Name
+          <input
+            name="sport_name"
+            maxlength="100"
+            placeholder="e.g. Kabaddi"
+            required
+          >
+        </label>
+
+        <label>
+          Years of Experience
+          <input
+            name="years_experience"
+            type="number"
+            min="0"
+            max="50"
+            required
+          >
+        </label>
+
+        <label class="full">
+          Achievements
+          <textarea
+            name="achievements"
+            rows="4"
+            maxlength="2000"
+            placeholder="Awards, competitions, and achievements"
+          ></textarea>
+        </label>
+
+        <label>
+          Certificate or Document
+          <input
+            name="certificate"
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,.gif"
+          >
+          <small>PDF or image, up to 5 MB</small>
+        </label>
+
+        <label>
+          Photo
+          <input
+            name="photo"
+            type="file"
+            accept=".jpg,.jpeg,.png,.gif"
+          >
+          <small>Image, up to 5 MB</small>
+        </label>
+
+        <div class="full">
+          <button type="submit">Save Record</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h2>Your Records</h2>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search sport or achievement"
+        >
+      </div>
+
+      <div id="records" class="record-grid"></div>
+
+      <p id="empty-state" class="empty hidden">
+        No sports records yet. Use “Add Record” to create your first one.
+      </p>
+    </section>
+  </main>
+
+  <script src="student-dashboard.js"></script>
+</body>
+</html>

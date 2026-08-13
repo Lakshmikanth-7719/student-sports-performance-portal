@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sports Performance Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="brand-panel">
+      <p class="eyebrow">Student Sports Performance Portal</p>
+      <h1>Keep every achievement in one place.</h1>
+      <p>
+        Students manage their sports records. Teachers can review records
+        and select players for events.
+      </p>
+    </section>
+
+    <section class="auth-card" aria-labelledby="form-title">
+      <div id="notice" class="notice hidden" role="status"></div>
+
+      <div id="login-section">
+        <p class="eyebrow">Welcome back</p>
+        <h2 id="form-title">Log in</h2>
+
+        <div class="role-picker">
+          <label>
+            <input type="radio" name="role" value="student" checked>
+            Student
+          </label>
+
+          <label>
+            <input type="radio" name="role" value="teacher">
+            Teacher / Admin
+          </label>
+        </div>
+
+        <form id="login-form" class="stack">
+          <label id="identifier-label" for="identifier">USN</label>
+          <input
+            id="identifier"
+            name="identifier"
+            autocomplete="username"
+            placeholder="e.g. 1RR22CS001"
+            required
+          >
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit">Log in</button>
+        </form>
+
+        <p id="register-link" class="helper">
+          New student?
+          <button class="link-button" id="show-register" type="button">
+            Create an account
+          </button>
+        </p>
+
+        <p class="helper">
+          Teacher demo login:
+          <code>admin</code> /
+          <code>admin123</code>
+        </p>
+      </div>
+
+      <div id="register-section" class="hidden">
+        <p class="eyebrow">Student registration</p>
+        <h2>Create your account</h2>
+
+        <form id="register-form" class="stack">
+          <label for="reg-usn">USN</label>
+          <input
+            id="reg-usn"
+            name="usn"
+            placeholder="e.g. 1RR22CS001"
+            required
+          >
+
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" name="name" autocomplete="name" required>
+
+          <label for="reg-password">Password</label>
+          <input
+            id="reg-password"
+            name="password"
+            type="password"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          >
+
+          <label for="confirm-password">Confirm password</label>
+          <input
+            id="confirm-password"
+            type="password"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          >
+
+          <button type="submit">Register</button>
+        </form>
+
+        <p class="helper">
+          Already registered?
+          <button class="link-button" id="show-login" type="button">
+            Log in
+          </button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
